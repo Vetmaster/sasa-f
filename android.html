@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://tezeflsiljqprrqbsypl.supabase.co wss://tezeflsiljqprrqbsypl.supabase.co https://api.github.com https://github.com; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests">
+  <meta name="theme-color" content="#39758f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta property="og:title" content="SASA-F Futbol Okulu Yönetim Sistemi">
+  <meta property="og:image" content="https://vetmaster.github.io/sporx-futbol-okulu/sasa-f-favicon-v3.png?v=2026.08.02.192">
+  <title>SASA-F Futbol Okulu Yönetim Sistemi</title>
+  <link rel="manifest" href="manifest.webmanifest?v=2026.08.02.192">
+  <link rel="icon" href="sasa-f-favicon-v3.png?v=2026.08.02.192" type="image/png" sizes="192x192">
+  <link rel="shortcut icon" href="sasa-f-favicon-v3.png?v=2026.08.02.192" type="image/png">
+  <link rel="apple-touch-icon" href="sasa-f-favicon-v3.png?v=2026.08.02.192" sizes="192x192">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anta&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2026.08.16.303">
+</head>
+<body>
+  <section class="auth-screen" id="authScreen">
+    <span class="auth-version-label" id="authVersionLabel" aria-label="Uygulama sürümü"></span>
+    <span class="auth-build-label" aria-label="Beta sürümü">BETA</span>
+    <div class="auth-brand">
+      <div class="brand-mark" aria-hidden="true">SF</div>
+      <div>
+        <div class="brand-name"><span>SASA-F</span><span class="brand-football" aria-hidden="true">⚽</span></div>
+        <p>Futbol Okulu Yönetim Sistemi</p>
+      </div>
+    </div>
+    <form class="auth-card" id="loginForm">
+      <div>
+        <span class="eyebrow" id="authEyebrow">HOŞ GELDİNİZ</span>
+        <h1 id="authTitle">Kulübünüz tek ekranda</h1>
+        <p class="muted" id="authDescription">Öğrenci, antrenman, aidat ve kulüp yönetimine güvenli erişim.</p>
+      </div>
+      <label id="authEmailField">E-posta adresi<input id="loginEmail" name="email" type="email" autocomplete="email" required></label>
+      <label id="authPasswordField">Şifre<input id="loginPassword" name="password" type="password" minlength="8" autocomplete="current-password" required></label>
+      <label class="is-hidden" id="authPasswordConfirmField">Şifre tekrar<input id="loginPasswordConfirm" name="passwordConfirm" type="password" minlength="8" autocomplete="new-password"></label>
+      <p class="auth-message is-hidden" id="authMessage" role="status" aria-live="polite"></p>
+      <button class="primary-button" id="loginSubmitButton" type="submit">Giriş yap</button>
+      <div class="auth-secondary-actions" id="authSecondaryActions">
+        <button class="auth-link-button" id="forgotPasswordButton" type="button">Şifremi unuttum</button>
+      </div>
+      <a class="auth-link-button auth-android-download is-hidden" data-android-apk-download href="#">↓ Android uygulamasını indir</a>
+      <button class="auth-link-button is-hidden" id="backToLoginButton" type="button">Giriş ekranına dön</button>
+    </form>
+    <form class="auth-card is-hidden" id="adminMfaForm" autocomplete="one-time-code">
+      <div>
+        <span class="eyebrow">YÖNETİCİ GÜVENLİĞİ</span>
+        <h1>İki aşamalı doğrulama</h1>
+        <p class="muted" id="adminMfaDescription">Kimlik doğrulama uygulamanızdaki 6 haneli kodu girin.</p>
+      </div>
+      <div class="mfa-enrollment is-hidden" id="adminMfaEnrollment">
+        <img id="adminMfaQrCode" alt="Kimlik doğrulama uygulaması QR kodu">
+        <p>QR kodunu Google Authenticator, Microsoft Authenticator veya uyumlu bir uygulamayla tarayın.</p>
+        <div class="mfa-secret"><span>Kurulum anahtarı</span><code id="adminMfaSecret"></code><div class="mfa-secret-actions"><button class="secondary-button" id="adminMfaCopySecretButton" type="button">Anahtarı kopyala</button><a class="primary-button" id="adminMfaOpenAuthenticator" href="#">Authenticator’da aç</a></div></div>
+      </div>
+      <label>Doğrulama kodu<input id="adminMfaCode" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000" required></label>
+      <p class="auth-message is-hidden" id="adminMfaMessage" role="status" aria-live="polite"></p>
+      <button class="primary-button" id="adminMfaSubmitButton" type="submit">Doğrula ve devam et</button>
+      <button class="auth-link-button" id="adminMfaCancelButton" type="button">Güvenli çıkış yap</button>
+    </form>
+  </section>
+
+  <div class="app-shell is-hidden" id="appShell">
+    <aside class="sidebar" id="sidebar">
+      <button class="sidebar-brand" type="button" data-page="dashboard">
+        <span class="brand-mark small" aria-hidden="true">SF</span>
+        <span><strong class="brand-title-row"><span>SASA-F</span><span class="brand-football" aria-hidden="true">⚽</span></strong><small id="sidebarBannerSubtitle">Futbol Okulu Yönetim Sistemi</small></span>
+      </button>
+      <nav class="main-nav" id="mainNav" aria-label="Ana menü"></nav>
+      <div class="sidebar-settings" id="sidebarSettings"></div>
+      <div class="sidebar-footer">
+        <a class="sidebar-android-download is-hidden" data-android-apk-download href="#">↓ Android uygulamasını indir</a>
+        <div class="user-avatar">HS</div>
+        <div><strong id="sidebarUser">Hasan Sargın</strong><small id="sidebarRole">Admin</small></div>
+        <button class="icon-button" id="logoutButton" aria-label="Çıkış yap">↪</button>
+      </div>
+    </aside>
+
+    <div class="content-shell">
+      <header class="app-banner">
+        <button class="app-banner-home" type="button" data-page="dashboard" aria-label="SASA-F ana sayfasına git">
+          <img class="banner-mark" src="sasa-f-banner-icon.svg?v=2026.07.30.173" alt="" aria-hidden="true">
+          <span class="app-banner-brand-copy">
+            <strong class="brand-title-row"><span>SASA-F</span><span class="brand-football" aria-hidden="true">⚽</span></strong>
+            <small id="appBannerSubtitle">Futbol Okulu Yönetim Sistemi</small>
+          </span>
+        </button>
+        <span class="app-version-label" id="headerVersionLabel" aria-label="Uygulama sürümü"></span>
+        <span class="app-banner-build">BETA</span>
+      </header>
+      <header class="topbar">
+        <button class="global-back-button" id="globalBackButton" type="button" aria-label="Önceki sayfaya dön">← <span>Geri</span></button>
+        <button class="icon-button mobile-menu" id="menuButton" aria-label="Menüyü aç">☰</button>
+        <div>
+          <h1 id="pageTitle">Genel Bakış</h1>
+          <p id="pageSubtitle">Kulübün bugünkü durumu</p>
+        </div>
+        <div class="topbar-actions">
+          <label class="school-switcher is-hidden" id="schoolSwitcher"><span>Okul</span><select id="schoolSelect" aria-label="Yönetilecek futbol okulunu seçin"></select></label>
+          <span class="session-role" id="topbarSessionRole"></span>
+          <select class="session-role role-preview-select is-hidden" id="rolePreviewSelect" aria-label="Ekran rolünü önizle" title="Ekran rolünü önizle">
+            <option value="super_admin">Süper Admin</option>
+            <option value="admin">Admin</option>
+            <option value="coach">Antrenör</option>
+            <option value="parent">Veli</option>
+          </select>
+          <button class="topbar-notification-button" type="button" data-page="notifications" aria-label="Bildirimleri aç">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"></path>
+            </svg>
+            <span class="notification-unread-badge is-hidden" id="notificationUnreadBadge" aria-label="Okunmamış bildirim"></span>
+          </button>
+        </div>
+      </header>
+      <main id="appContent" tabindex="-1"></main>
+      <nav class="bottom-nav" id="bottomNav" aria-label="Mobil menü"></nav>
+    </div>
+    <button class="sidebar-scrim" id="sidebarScrim" aria-label="Menüyü kapat"></button>
+  </div>
+
+  <aside class="install-prompt is-hidden" id="installPrompt" aria-labelledby="installPromptTitle">
+    <div class="install-prompt-icon" aria-hidden="true">SF</div>
+    <div class="install-prompt-copy">
+      <strong id="installPromptTitle">SASA-F uygulamasını telefonunuza kurun</strong>
+      <span>Daha hızlı erişim ve telefon bildirimleri için uygulamayı kullanın.</span>
+    </div>
+    <div class="install-prompt-actions">
+      <button class="secondary-button" id="downloadApkButton" type="button">APK’yı indir</button>
+      <button class="primary-button is-hidden" id="installAppButton" type="button">Uygulamayı kur</button>
+      <button class="install-prompt-dismiss" id="dismissInstallPrompt" type="button">Daha sonra</button>
+    </div>
+  </aside>
+
+  <aside class="install-prompt is-hidden" id="appUpdatePrompt" aria-labelledby="appUpdatePromptTitle">
+    <div class="install-prompt-icon" aria-hidden="true">SF</div>
+    <div class="install-prompt-copy">
+      <strong id="appUpdatePromptTitle">Yeni SASA-F sürümü hazır</strong>
+      <span id="appUpdatePromptDescription">Güncel özellikler ve yeni logo için uygulamayı güncelleyin.</span>
+    </div>
+    <div class="install-prompt-actions">
+      <button class="primary-button" id="updateAppButton" type="button">Şimdi güncelle</button>
+      <button class="install-prompt-dismiss" id="dismissUpdatePrompt" type="button">Daha sonra</button>
+    </div>
+  </aside>
+
+  <dialog id="studentDialog">
+    <form method="dialog" class="dialog-form" id="studentForm">
+      <div class="dialog-heading">
+        <div><span class="eyebrow" id="studentEyebrow">YENİ KAYIT</span><h2 id="studentDialogTitle">Öğrenci bilgileri</h2></div>
+        <button class="icon-button" type="button" data-dialog-close="studentDialog" aria-label="Kapat">×</button>
+      </div>
+      <div class="form-grid">
+        <label>Öğrenci adı soyadı<input name="studentName" required></label>
+        <label>Doğum tarihi<input name="birthDate" type="date" required></label>
+        <label>Grup<select name="group" required><option value="">Seçiniz</option><option>Saat 09:00</option><option>Saat 10:00</option><option>Saat 11:00</option><option>Saat 12:00</option><option>U11</option><option>U12</option><option>U13</option><option>U14</option></select></label>
+        <label>Oynadığı mevki<select name="position" required><option value="">Seçiniz</option><option>Kaleci</option><option>Defans</option><option>Orta saha</option><option>Forvet</option></select></label>
+        <label>Veli adı soyadı<input name="parentName" required></label>
+        <label>İrtibat telefonu<input name="phone" type="tel" placeholder="05xx xxx xx xx" required></label>
+        <label>İrtibat e-posta adresi<input name="email" type="email" required><small class="form-hint" id="guardianInviteHint">Veli hesabı için güvenli şifre belirleme bağlantısı bu adrese gönderilir.</small></label>
+        <label class="full-field">Kısa ev adresi<textarea name="address" rows="3" required></textarea></label>
+        <details class="student-prepayment-disclosure full-field" id="studentPrepaymentSection">
+          <summary><span>Ön ödeme al</span><small id="studentPrepaymentSummary">İsteğe bağlı · 0 ay seçili</small><span class="disclosure-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="student-prepayment-content">
+            <div class="student-prepayment-months" id="studentPrepaymentMonths"></div>
+            <label>Ödeme yöntemi<select name="prepaymentMethod"><option value="cash">Nakit</option><option value="transfer">Havale</option><option value="card">Kredi kartı</option></select></label>
+            <div class="student-prepayment-total"><span>Toplam ön ödeme</span><strong id="studentPrepaymentTotal">₺0</strong></div>
+          </div>
+        </details>
+      </div>
+      <div class="dialog-actions"><button type="button" data-dialog-close="studentDialog" class="secondary-button">Vazgeç</button><button type="submit" value="default" class="primary-button" id="studentSubmitButton">Öğrenciyi kaydet</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="attendanceDialog">
+    <form method="dialog" class="dialog-form" id="attendanceForm">
+      <div class="dialog-heading"><div><span class="eyebrow">YOKLAMA</span><h2 id="attendanceTitle">U12 Antrenmanı</h2></div><button class="icon-button" type="button" data-dialog-close="attendanceDialog" aria-label="Kapat">×</button></div>
+      <div id="attendanceList" class="attendance-list"></div>
+      <div class="dialog-actions"><button type="button" data-dialog-close="attendanceDialog" class="secondary-button">Vazgeç</button><button type="submit" value="default" class="primary-button">Yoklamayı kaydet</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="trainingDialog">
+    <form method="dialog" class="dialog-form" id="trainingForm">
+      <div class="dialog-heading">
+        <div><span class="eyebrow" id="trainingEyebrow">YENİ ANTRENMAN</span><h2 id="trainingDialogTitle">Antrenman planla</h2></div>
+        <button class="icon-button" type="button" data-dialog-close="trainingDialog" aria-label="Kapat">×</button>
+      </div>
+      <div class="form-grid">
+        <label>Tarih<input name="date" type="date" required></label>
+        <label>Başlangıç saati<input name="time" type="time" required></label>
+        <label>Grup<select name="group" required><option value="">Seçiniz</option><option>Saat 09:00</option><option>Saat 10:00</option><option>Saat 11:00</option><option>Saat 12:00</option><option>U11</option><option>U12</option><option>U13</option><option>U14</option></select></label>
+        <label>Süre<select name="duration" required><option value="60">60 dakika</option><option value="75">75 dakika</option><option value="90" selected>90 dakika</option><option value="120">120 dakika</option></select></label>
+        <label>Antrenman türü<select id="trainingTypeSelect" name="title" required><option value="">Seçiniz</option></select></label>
+        <label>Antrenör<select id="trainingCoachSelect" name="coach" required><option value="">Seçiniz</option></select></label>
+        <label class="full-field">Saha<input name="field" placeholder="Örn. Ana saha" required></label>
+      </div>
+      <div class="dialog-actions training-dialog-actions"><button type="button" class="danger-button dialog-delete-button is-hidden" id="deleteTrainingButton" data-action="delete-training">Antrenmanı sil</button><button type="button" data-dialog-close="trainingDialog" class="secondary-button">Vazgeç</button><button type="submit" value="default" class="primary-button" id="trainingSubmitButton">Antrenmanı kaydet</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="accountingDialog">
+    <form method="dialog" class="dialog-form" id="accountingForm">
+      <div class="dialog-heading">
+        <div><span class="eyebrow" id="accountingEyebrow">YENİ İŞLEM</span><h2 id="accountingDialogTitle">Gelir veya gider kaydı</h2></div>
+        <button class="icon-button" type="button" data-dialog-close="accountingDialog" aria-label="Kapat">×</button>
+      </div>
+      <div class="form-grid">
+        <label>İşlem tarihi<input name="date" type="date" required></label>
+        <label>İşlem türü<select name="kind" required><option value="">Seçiniz</option><option value="income">Gelir</option><option value="expense">Gider</option></select></label>
+        <label class="full-field">Ödeme yöntemi<select name="paymentMethod" required><option value="cash">Nakit</option><option value="transfer">Havale</option><option value="card">Kredi kartı</option></select></label>
+        <label class="full-field">Açıklama<input name="title" placeholder="Örn. Saha kiralama" maxlength="100" required></label>
+        <label class="full-field">Tutar (₺)<input name="amount" type="number" min="1" step="1" inputmode="numeric" placeholder="0" required></label>
+      </div>
+      <div class="dialog-actions"><button type="button" data-dialog-close="accountingDialog" class="secondary-button">Vazgeç</button><button type="submit" value="default" class="primary-button" id="accountingSubmitButton">İşlemi kaydet</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="feeDefinitionDialog">
+    <form method="dialog" class="dialog-form" id="feeDefinitionForm">
+      <div class="dialog-heading">
+        <div><span class="eyebrow">AİDAT TANIMLA</span><h2>Öğrenci aidat dönemi</h2></div>
+        <button class="icon-button" type="button" data-dialog-close="feeDefinitionDialog" aria-label="Kapat">×</button>
+      </div>
+      <div class="form-grid">
+        <div class="full-field student-search-field">
+          <label for="feeDefinitionStudentSearch">Öğrenci</label>
+          <input name="studentSearch" id="feeDefinitionStudentSearch" type="search" placeholder="İsim veya grup yazarak arayın" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="feeDefinitionStudentResults" aria-expanded="false" required>
+          <input name="studentId" id="feeDefinitionStudentId" type="hidden">
+          <span class="student-search-results is-hidden" id="feeDefinitionStudentResults" role="listbox"></span>
+        </div>
+        <label>Dönem<input name="period" type="month" required></label>
+        <label>Aidat tutarı (₺)<input name="amount" type="number" min="1" step="1" inputmode="numeric" value="1500" required></label>
+        <label class="full-field">Aidat durumu<select name="status" id="feeDefinitionStatus" required><option value="late">Ödenmedi</option><option value="paid">Ödendi</option></select></label>
+        <label class="fee-payment-field is-hidden">Ödeme tarihi<input name="paymentDate" type="date"></label>
+        <label class="fee-payment-field is-hidden">Ödeme yöntemi<select name="paymentMethod"><option value="cash">Nakit</option><option value="transfer">Havale</option><option value="card">Kredi kartı</option></select></label>
+      </div>
+      <div class="dialog-actions"><button type="button" data-dialog-close="feeDefinitionDialog" class="secondary-button">Vazgeç</button><button type="submit" value="default" class="primary-button">Aidatı kaydet</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="feePaymentDialog">
+    <form method="dialog" class="dialog-form" id="feePaymentForm">
+      <div class="dialog-heading">
+        <div><span class="eyebrow">AİDAT TAHSİLATI</span><h2>Tahsilat tipini seçin</h2><p id="feePaymentDescription"></p></div>
+        <button class="icon-button" type="button" data-dialog-close="feePaymentDialog" aria-label="Kapat">×</button>
+      </div>
+      <input name="studentId" type="hidden">
+      <input name="period" type="hidden">
+      <div class="form-grid">
+        <label>Ödeme tarihi<input name="paymentDate" type="date" required></label>
+        <label>Tahsilat tipi<select name="paymentMethod" required><option value="cash">Nakit</option><option value="transfer">Havale</option><option value="card">Kredi kartı</option></select></label>
+      </div>
+      <div class="dialog-actions"><button type="button" data-dialog-close="feePaymentDialog" class="secondary-button">Vazgeç</button><button type="submit" value="default" class="primary-button">Ödendi olarak kaydet</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="schoolAdminDialog">
+    <form method="dialog" class="dialog-form" id="schoolAdminForm">
+      <div class="dialog-heading"><div><span class="eyebrow">OKUL KULLANICISI</span><h2>Kullanıcı davet et</h2><p id="schoolAdminDialogDescription">Seçili okul için kullanıcı hesabı oluşturulur.</p></div><button class="icon-button" type="button" data-dialog-close="schoolAdminDialog">×</button></div>
+      <input id="schoolAdminSchoolId" name="schoolId" type="hidden">
+      <div class="form-grid">
+        <label>Adı soyadı<input name="fullName" autocomplete="name" maxlength="100" required></label>
+        <label>E-posta adresi<input name="email" type="email" autocomplete="email" required></label>
+        <label>Kullanıcı rolü<select name="role" required><option value="admin">Admin</option><option value="coach">Antrenör</option></select></label>
+      </div>
+      <small class="form-hint">Kullanıcı birden fazla okulda yetkili olabilir. Başka bir okul yetkisi varsa eklemeden önce size gösterilir.</small>
+      <div class="dialog-form-message is-hidden" id="schoolAdminFormMessage" role="alert"></div>
+      <div class="dialog-actions"><button class="secondary-button" type="button" data-dialog-close="schoolAdminDialog">Vazgeç</button><button class="primary-button" type="submit">Daveti gönder</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="schoolEditDialog">
+    <form method="dialog" id="schoolEditForm">
+      <div class="dialog-heading"><div><span class="eyebrow">OKUL AYARLARI</span><h2>Okul adını düzenle</h2><p>Okulun görünen adı güncellenir; okul kodu ve kayıtlar değişmez.</p></div><button class="icon-button" type="button" data-dialog-close="schoolEditDialog">×</button></div>
+      <input name="schoolId" type="hidden">
+      <label>Okul adı<input name="schoolName" maxlength="120" required></label>
+      <div class="dialog-actions"><button class="secondary-button" type="button" data-dialog-close="schoolEditDialog">Vazgeç</button><button class="primary-button" type="submit">Kaydet</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="subscriptionDialog">
+    <form method="dialog" class="dialog-form" id="subscriptionForm">
+      <div class="dialog-heading"><div><span class="eyebrow">ABONELİK AYARLARI</span><h2 id="subscriptionDialogSchoolName">Okul aboneliği</h2><p>Paket, ücret ve abonelik dönemini güncelleyin.</p></div><button class="icon-button" type="button" data-dialog-close="subscriptionDialog">×</button></div>
+      <input name="schoolId" type="hidden">
+      <div class="form-grid">
+        <label>Paket<select name="plan" required><option value="standard">Standart</option><option value="premium">Premium</option><option value="pro">Pro</option></select></label>
+        <label>Abonelik durumu<select name="status" required><option value="trial">Deneme</option><option value="active">Aktif</option><option value="stopped">Durduruldu</option></select></label>
+        <label>Ödeme dönemi<select name="billingPeriod" required><option value="monthly">1 aylık</option><option value="quarterly">3 aylık</option><option value="yearly">Yıllık</option></select></label>
+        <label>Dönem ücreti (₺)<input name="periodPrice" type="number" min="0" step="1" inputmode="numeric" readonly required></label>
+        <label>Başlangıç tarihi<input name="startsOn" type="date"></label>
+        <label>Bitiş / yenileme tarihi<input name="endsOn" type="date"></label>
+      </div>
+      <small class="form-hint">Dönem ücreti seçilen paket ve ödeme dönemine göre otomatik belirlenir.</small>
+      <div class="dialog-actions"><button class="secondary-button" type="button" data-dialog-close="subscriptionDialog">Vazgeç</button><button class="primary-button" type="submit">Aboneliği kaydet</button></div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.4.13/dist/purify.min.js" integrity="sha384-ZuC+DIACqSIZTsp+7YF57cR5Y+6qXa7YFbEKdA/EHA/R0T+41dtorqucYl71Zp+t" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.112.3" integrity="sha384-l8ah+VgaWtk1mvOe9VC+OirC6qHFF4yH7l7mKRidV9MSti3E9F463bMp6ZVN4kuC" crossorigin="anonymous"></script>
+  <script src="students-seed.js?v=2026.07.24.112"></script>
+  <script src="local-db.js?v=2026.07.24.112"></script>
+  <script src="supabase-data.js?v=2026.08.16.305"></script>
+  <script src="app.js?v=2026.08.16.305"></script>
+</body>
+</html>
