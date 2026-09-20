@@ -29,9 +29,20 @@ as $$
   from public.access_requests request
   where request.school_id = target_school_id
     and (
-      public.is_school_super_admin(target_school_id)
+      exists (
+        select 1
+        from public.profiles profile
+        where profile.id = auth.uid()
+          and profile.role = 'super_admin'
+      )
       or (
-        public.is_school_admin(target_school_id)
+        exists (
+          select 1
+          from public.school_user_memberships membership
+          where membership.user_id = auth.uid()
+            and membership.school_id = target_school_id
+            and membership.role = 'admin'
+        )
         and request.requested_role = 'parent'
       )
     )
