@@ -1,9 +1,6 @@
 (function () {
   const STORAGE_KEY = 'sporx.localdb.v1';
   const VERSION = 13;
-  const IMPORT_DATE = '2026-07-22';
-  const IMPORT_MONTH = IMPORT_DATE.slice(0, 7);
-  const HISTORICAL_FEE_MONTHS = ['2024-08', '2024-09', '2024-10', '2024-11', '2024-12', '2025-01', '2025-02', '2025-03', '2025-04', '2025-05', '2025-06', '2025-07'];
   const IMPORTED_GROUPS = ['Saat 09:00', 'Saat 10:00', 'Saat 11:00', 'Saat 12:00', 'U11', 'U12', 'U13', 'U14'];
   const IMPORTED_POSITIONS = ['Kaleci', 'Defans', 'Defans', 'Defans', 'Orta saha', 'Orta saha', 'Orta saha', 'Orta saha', 'Forvet', 'Forvet'];
   const stableImportedIndex = index => {
@@ -18,50 +15,9 @@
     const group = String(value || '').trim();
     return !group || group === '0' || group === 'Atanmamış' || group.toLocaleLowerCase('tr-TR') === 'x';
   };
-  const normalizeImportedGroup = (value, index) => {
-    const group = String(value || '').trim();
-    if (/^(9|10|11|12|13|14|15)$/.test(group)) return `Saat ${group.padStart(2, '0')}:00`;
-    if (isUnassignedGroup(group)) return randomizedImportedGroup(index);
-    return group;
-  };
-  const historicalFeeRecord = value => {
-    if (value === null || value === undefined || String(value).trim() === '') return null;
-    const numericValue = Number(value);
-    if (Number.isFinite(numericValue)) return { status: 'paid', amount: numericValue, source: String(value) };
-    const source = String(value).trim();
-    const normalized = source.toLocaleLowerCase('tr-TR').replace(/\.$/, '');
-    if (normalized === 'yok') return { status: 'none', amount: null, note: 'Aidat yok', source };
-    if (normalized === 'ücretsiz') return { status: 'exempt', amount: 0, note: 'Ücretsiz', source };
-    if (normalized === 'yıllık') return { status: 'paid', amount: null, note: 'Yıllık ödeme', source };
-    if (normalized === 'tatil') return { status: 'exempt', amount: null, note: 'Tatil', source };
-    return { status: 'unknown', amount: null, note: source, source };
-  };
-  const importedFeeHistory = values => Object.fromEntries(HISTORICAL_FEE_MONTHS.flatMap((month, index) => {
-    const record = historicalFeeRecord(values?.[index]);
-    return record ? [[month, record]] : [];
-  }));
-  const importedStudents = (window.SporXImportedStudentRows || []).map((row, index) => ({
-    id: index + 1,
-    name: row[0],
-    birth: row[1],
-    group: normalizeImportedGroup(row[2], index),
-    position: randomizedImportedPosition(index),
-    parent: '',
-    phone: row[3],
-    email: '',
-    address: '',
-    notes: row[4],
-    enrollmentDate: row[5] || IMPORT_DATE,
-    feeTrackingStartDate: `${IMPORT_MONTH}-01`,
-    feePayments: { [IMPORT_MONTH]: 'none' },
-    feeHistory: importedFeeHistory(row[6]),
-    fee: 'none',
-    attendance: 0
-  }));
-
   const seed = {
     version: VERSION,
-    students: importedStudents,
+    students: [],
     trainings: [
       { id: 1, date: '2026-07-20', time: '09:00', duration: 90, group: 'Saat 09:00', title: 'Teknik Antrenman', coach: 'Oğuz Yalçın', field: 'Ana saha' },
       { id: 2, date: '2026-07-20', time: '18:00', duration: 90, group: 'U12', title: 'Taktik Çalışma', coach: 'Serkan Aydın', field: 'Ana saha' },

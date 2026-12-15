@@ -1,0 +1,2 @@
+-- Retired data-only import. Keep the migration timestamp for existing installations.
+-- New installations should import authorized data through a private channel.

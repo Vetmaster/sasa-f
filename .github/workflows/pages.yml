@@ -44,7 +44,6 @@ jobs:
             custom-domain.js
             firebase-web-config.js
             local-db.js
-            students-seed.js
             supabase-data.js
             android-version.json
             sasa-f-banner-icon.svg
@@ -76,6 +75,7 @@ jobs:
           forbidden_paths=(
             android
             supabase
+            students-seed.js
             .git
             .github
             .gitignore
