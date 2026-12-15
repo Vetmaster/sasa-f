@@ -1,4 +1,4 @@
-const APP_VERSION = '2026.11.22.549';
+const APP_VERSION = '2026.12.15.550';
 const ANDROID_APK_URL = 'https://github.com/Vetmaster/sporx-futbol-okulu/releases/download/v1.0.30-beta/SASA-F-v1.0.30-beta.apk';
 const INSTALL_PROMPT_DISMISS_KEY = 'sasa_install_prompt_dismissed_v2';
 const INSTALL_PROMPT_SESSION_DISMISS_KEY = 'sasa_install_prompt_dismissed_this_session';
@@ -885,7 +885,17 @@ function formatStudentBirthDisplay(value) {
   return birthValue || '—';
 }
 function formatTurkishPhoneInput(value) {
-  const digits = String(value || '').replace(/\D/g, '').slice(0, 11);
+  const raw = String(value ?? '').trim();
+  let digits = raw.replace(/\D/g, '');
+  // Keep an incomplete international prefix intact while the user types it.
+  if (raw.startsWith('+') || digits.startsWith('00')) {
+    const international = digits.match(raw.startsWith('+') ? /^90([1-9]\d{9})$/ : /^0090([1-9]\d{9})$/);
+    if (!international) return raw;
+    digits = '0' + international[1];
+  } else if (digits.length > 11) {
+    // Reject excess digits in the form instead of silently changing the number.
+    return raw;
+  }
   const parts = [];
   if (digits) parts.push(digits.slice(0, 1));
   if (digits.length > 1) parts.push(` (${digits.slice(1, 4)}`);
