@@ -92,7 +92,7 @@
         <label id="schoolApplicationDistrictField">İlçe<select name="district" id="schoolApplicationDistrict" required disabled><option value="">Önce il seçin</option></select></label>
         <label class="form-grid-full">Adres<textarea name="address" maxlength="500" rows="3" autocomplete="street-address" placeholder="Mahalle, cadde/sokak, bina no" required></textarea></label>
         <label>Yetkili adı soyadı<input name="applicantName" maxlength="120" required></label>
-        <label>Telefon<input id="schoolApplicationPhone" name="phone" maxlength="17" inputmode="tel" autocomplete="tel-national" placeholder="0 (5XX) XXX XX XX" pattern="0 \([0-9]{3}\) [0-9]{3} [0-9]{2} [0-9]{2}" required><small class="form-hint">0 (XXX) XXX XX XX biçiminde girin.</small></label>
+        <label>Telefon<input id="schoolApplicationPhone" name="phone" inputmode="tel" autocomplete="tel-national" placeholder="0 (5XX) XXX XX XX" pattern="0 \([0-9]{3}\) [0-9]{3} [0-9]{2} [0-9]{2}" required><small class="form-hint">0 (XXX) XXX XX XX veya +90 ile başlayan biçimde girin.</small></label>
         <label>E-posta<input id="schoolApplicationEmail" name="email" maxlength="254" type="email" inputmode="email" autocomplete="email" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" required><small class="form-hint">Örn. adiniz@ornek.com</small></label>
       </div>
       <p class="auth-message is-hidden" id="schoolApplicationMessage" role="status"></p>
@@ -221,7 +221,7 @@
         <label>Grup<select name="group" required><option value="">Seçiniz</option><option>Saat 09:00</option><option>Saat 10:00</option><option>Saat 11:00</option><option>Saat 12:00</option><option>U11</option><option>U12</option><option>U13</option><option>U14</option></select></label>
         <label>Oynadığı mevki<select name="position" required><option value="">Seçiniz</option><option>Kaleci</option><option>Defans</option><option>Orta saha</option><option>Forvet</option></select></label>
         <label class="student-private-field">Veli adı soyadı<input name="parentName" required></label>
-        <label class="student-private-field">İrtibat telefonu<input id="studentPhone" name="phone" type="tel" maxlength="17" inputmode="tel" autocomplete="tel-national" placeholder="0 (5XX) XXX XX XX" pattern="0 \([0-9]{3}\) [0-9]{3} [0-9]{2} [0-9]{2}" required><small class="form-hint">0 (XXX) XXX XX XX biçiminde girin.</small></label>
+        <label class="student-private-field">İrtibat telefonu<input id="studentPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="0 (5XX) XXX XX XX" pattern="0 \([0-9]{3}\) [0-9]{3} [0-9]{2} [0-9]{2}" required><small class="form-hint">0 (XXX) XXX XX XX veya +90 ile başlayan biçimde girin.</small></label>
         <label class="student-private-field">İrtibat e-posta adresi<input id="studentEmail" name="email" type="email" maxlength="254" inputmode="email" autocomplete="email" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" required><small class="form-hint" id="guardianInviteHint">Veli hesabı için güvenli şifre belirleme bağlantısı bu adrese gönderilir.</small></label>
         <label class="full-field student-private-field">Adres<textarea name="address" rows="3" required></textarea></label>
         <label class="student-private-field">Aylık aidat tutarı (₺)<input name="studentMonthlyFeeAmount" type="number" min="1" step="1" inputmode="numeric" required><small class="form-hint">Bu öğrenci için uygulanacak aylık aidat tutarı.</small></label>
@@ -440,6 +440,6 @@
   <script src="students-seed.js?v=2026.07.24.112"></script>
   <script src="local-db.js?v=2026.07.24.112"></script>
   <script src="supabase-data.js?v=2026.11.15.539"></script>
-  <script src="app.js?v=2026.11.22.549"></script>
+  <script src="app.js?v=2026.12.15.550"></script>
 </body>
 </html>
